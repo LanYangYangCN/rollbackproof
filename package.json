@@ -1,0 +1,42 @@
+{
+  "name": "rollbackproof",
+  "version": "0.1.0",
+  "description": "迁移回滚验证器：不连数据库，用符号化 schema 状态机验证 up/down 是否真能把库还原",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "bin": {
+    "rollbackproof": "bin/rollbackproof.mjs"
+  },
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "ARCHITECTURE.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.mjs",
+    "check:readme": "node scripts/check-readme-commands.mjs",
+    "sync": "node scripts/check-rules-sync.mjs",
+    "mutate": "node scripts/mutate-sync.mjs",
+    "stress": "node scripts/stress.mjs"
+  },
+  "keywords": [
+    "migration",
+    "postgres",
+    "rollback",
+    "down-migration",
+    "schema",
+    "static-analysis",
+    "ci",
+    "zero-dependency"
+  ]
+}
